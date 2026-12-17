@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9e8">
+<title>For Bulbul, with love</title>
+<style>
+:root{--ink:#624d55;--rose:#bd7e8c;--pale:#fff8f5;--pink:#f4dfe2;--gold:#c6a477}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 20% 10%,#fffaf7,#f8e9e8 55%,#f3e1df);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-30px;color:#d89eaa;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(380deg);opacity:.05}}
+main{position:relative;z-index:1}
+section{min-height:90vh;padding:90px 22px;display:flex;align-items:center;justify-content:center}
+.hero{min-height:100svh;text-align:center;flex-direction:column;padding-top:60px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#a77c85}
+h1{font-size:clamp(48px,10vw,100px);font-weight:400;line-height:.98;margin:22px 0;color:#986a76}
+h2{font-size:clamp(34px,6vw,58px);font-weight:400;margin:0 0 20px;color:#986a76}
+p{line-height:1.85;font-size:17px}
+.hero .sub{max-width:440px;margin:10px auto 28px}
+button,.pill{border:1px solid #d5aab1;background:#fff8f5;color:#986a76;border-radius:99px;padding:13px 23px;cursor:pointer;transition:.25s}
+button:hover{background:#f4dfe2;transform:translateY(-2px)}
+.flower{font-size:42px;opacity:.8}
+.music{position:fixed;right:16px;top:16px;z-index:5;background:#fffaf0e8;box-shadow:0 5px 22px #946d7020}
+.wrap{width:min(760px,100%);margin:auto;text-align:center}
+.card{background:#fffaf5d9;border:1px solid #eedbd7;border-radius:28px;padding:clamp(25px,6vw,55px);box-shadow:0 20px 70px #9d73731a}
+.envelope{width:210px;height:140px;margin:35px auto 20px;position:relative;background:#e9c7cb;border-radius:8px;cursor:pointer;box-shadow:0 12px 25px #946d7024}
+.envelope:before{content:"";position:absolute;inset:0;background:#dbaeb7;clip-path:polygon(0 0,100% 0,50% 58%)}
+.envelope:after{content:"";position:absolute;inset:0;background:#f1d8d9;clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.seal{position:absolute;z-index:2;left:calc(50% - 17px);top:60px;background:#b77e89;color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.letter{display:none;text-align:left;margin-top:28px;animation:appear .8s ease}
+.letter.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.signature{font-style:italic;font-size:23px;color:#a66f7b;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.photo{aspect-ratio:4/5;border:1px dashed #d5aab1;border-radius:18px;background:linear-gradient(145deg,#fff8f5,#f2dfe1);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;color:#a77c85}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo .caption{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;background:#fff8f0e8;border-radius:12px;padding:9px 7px;text-align:center;font:12px Georgia,serif;color:#986a76}
+.photo-note{background:linear-gradient(145deg,#fff8f5,#f2dfe1)}
+.photo span{padding:15px;text-align:center;font:13px Arial,sans-serif;letter-spacing:1px}
+.note{font-size:13px;color:#9b7b80;font-family:Arial,sans-serif}
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+.reason{background:#fff8f5;border:1px solid #f0deda;border-radius:18px;padding:20px;font-size:16px;line-height:1.6;min-height:110px;display:grid;place-items:center}
+.secret{display:none;margin-top:24px;font-size:20px;line-height:1.8;color:#986a76}
+.secret.show{display:block;animation:appear .8s}
+.audio-player{margin:30px auto;max-width:400px;background:#fff8f5;border:1px solid #eedbd7;border-radius:20px;padding:20px;box-shadow:0 10px 40px #9d73731a}
+.audio-player audio{width:100%;margin-top:10px}
+footer{text-align:center;padding:35px 20px 55px;color:#a77c85;font-size:13px}
+@media(max-width:520px){section{min-height:80vh;padding:70px 18px}.grid,.reasons{grid-template-columns:1fr 1fr}.photo{aspect-ratio:3/4}.music{top:10px;right:10px;padding:10px 14px}}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<button class="music" id="musicBtn" aria-label="Play music">♫ Play our song</button>
+<audio id="song" loop src="assets/her-singing.mp3"></audio>
+<main>
+<section class="hero">
+  <div class="flower">✿</div>
+  <div class="eyebrow">A little something made just for you</div>
+  <h1>For Bulbul,<br><i>with love.</i></h1>
+  <p class="sub">Some people make the world feel softer just by being in it. You are one of those people, Bulbul.</p>
+  <button onclick="document.getElementById('letter-section').scrollIntoView({behavior:'smooth'})">There's something for you ↓</button>
+  <p class="note" style="margin-top:48px">For Bulbul · 18 December · With love, from Mahzain</p>
+</section>
+
+<section id="letter-section">
+ <div class="wrap card">
+  <div class="eyebrow">A letter for the birthday girl</div>
+  <h2>Open when you're ready</h2>
+  <p>I've tucked a little letter inside this envelope.</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter" onclick="openLetter()"><div class="seal">♡</div></div>
+  <button id="openBtn" onclick="openLetter()">Open your letter</button>
+  <div class="letter" id="letter">
+   <p>My dearest Bulbul,</p>
+   <p>Happy birthday, my love. ❤️</p>
+   <p>Sometimes I think about how unexpectedly you became such a special part of my life. When I first changed schools, you stood out to me: the only girl in our class taking Computer Science instead of Biology. I remember your braces, which I thought looked pretty, and how adorably smol you were. But what I remember most is how quickly we picked up each other's vibe.</p>
+   <p>Back then, we didn't become a thing. Then I left the city, and two years passed without us speaking. And somehow, two years later, I came across you again on an Instagram page where you were singing. I sent you a message, and that familiar connection came back so naturally. It felt lovely to discover that the vibe we'd found so easily back then was still there.</p>
+   <p>I'm grateful our paths crossed again. I wish I could be beside you today — to see your smile, make you laugh, and celebrate you properly. Until that day comes, I hope this little corner of the internet makes you feel close to me.</p>
+   <p>I admire your kindness, your courage, your faith, and the way you keep going. I hope this new year of your life brings you peace, happiness, and beautiful things you haven't even imagined yet. You deserve to be celebrated for all that you are.</p>
+   <p>Happy birthday, Bulbul. Thank you for being you.</p>
+   <div class="signature">With all my love, Mahzain ♡</div>
+  </div>
+ </div>
+</section>
+
+<section id="memories">
+ <div class="wrap">
+  <div class="eyebrow">Little moments, forever favourites</div>
+  <h2>Us, in little pieces.</h2>
+  <p>Some of my favourite glimpses of you.</p>
+  <div class="grid">
+   <div class="photo"><img src="assets/bulbul-01.jpg" alt="Bulbul, smiling softly"><span class="caption">A smile I wish I could see in person ♡</span></div>
+   <div class="photo"><img src="assets/bulbul-02.jpg" alt="A lovely moment of Bulbul"><span class="caption">A little moment worth keeping ✿</span></div>
+   <div class="photo"><img src="assets/bulbul-03.jpg" alt="Bulbul with her beautiful curls"><span class="caption">A picture that feels like a favourite song ☁</span></div>
+   <div class="photo photo-note"><span>🌷<br>A space for the next photograph<br><small>One day, a picture of us.</small></span></div>
+  </div>
+  <p class="note">Three of my favourite photographs of you, saved here as part of your birthday surprise.</p>
+ </div>
+</section>
+
+<section id="our-story">
+ <div class="wrap card">
+  <div class="eyebrow">A little story about us</div>
+  <h2>Some stories find their way back.</h2>
+  <p>First, there was a new school — and one girl taking Computer Science instead of Biology. A pair of pretty braces, an adorably smol girl, and a vibe that clicked almost immediately.</p>
+  <p>We didn't know what that connection would become. Then I left the city, and life gave us two years of silence.</p>
+  <p>And then, there you were again — singing on an Instagram page. One message later, that familiar feeling was there, as if those two years hadn't erased the ease with which we understood each other.</p>
+  <p>Maybe the sweetest part is that we got to find each other twice. And I'm so glad we did, Bulbul. ♡</p>
+ </div>
+</section>
+
+<section id="reasons-section">
+ <div class="wrap card">
+  <div class="eyebrow">A few things I hope you never forget</div>
+  <h2>Reasons you're wonderful</h2>
+  <div class="reasons">
+   <div class="reason">Your kindness is one of the things I admire most about you.</div>
+   <div class="reason">You have the cutest way of making me smile.</div>
+   <div class="reason">I admire the warrior in you — your strength is beautiful.</div>
+   <div class="reason">I hope you never forget how much courage it takes to keep going.</div>
+   <div class="reason">I admire the faith you carry and the values you hold close.</div>
+   <div class="reason">You are so much more than beautiful, Bulbul. I hope you always know that.</div>
+  </div>
+  <p class="note">Written with admiration for the person you are.</p>
+ </div>
+</section>
+
+<section id="soundtrack">
+ <div class="wrap card">
+  <div class="eyebrow">A little soundtrack for you</div>
+  <h2>Songs that sound like you.</h2>
+  <p>Some songs become special because they remind us of someone. These three make me think of you, Bulbul.</p>
+  <div class="reasons">
+   <div class="reason">♫ Just the Two of Us<br><small>Grover Washington Jr. feat. Bill Withers</small></div>
+   <div class="reason">♫ Happy Together<br><small>The Turtles</small></div>
+   <div class="reason">♫ There Is a Light That Never Goes Out<br><small>The Smiths</small></div>
+  </div>
+  <p class="note">A little dedication to the songs that remind me of you.</p>
+ </div>
+</section>
+
+<section id="voice-section">
+ <div class="wrap card">
+  <div class="eyebrow">One more little surprise</div>
+  <h2>Your voice, kept close.</h2>
+  <p>I love listening to you sing. So I kept this one safe for your birthday — a little piece of you, right here.</p>
+  <div class="audio-player">
+    <p style="margin:0 0 8px;font-size:15px;color:#a77c85">Play this when you feel like it ♡</p>
+    <audio controls preload="metadata">
+      <source src="assets/her-singing.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+  <p class="note">Recorded with so much love for the birthday girl.</p>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <div class="flower">♡</div>
+  <div class="eyebrow">One last little surprise</div>
+  <h2>Before you go...</h2>
+  <p>There's one more thing I want you to know.</p>
+  <button onclick="reveal()">A little secret</button>
+  <div class="secret" id="secret">No matter how many miles are between us, you have a very special place in my heart. I hope this year is as lovely as you are, Bulbul. Happy birthday. ❤️<br><br><span style="font-size:32px">∞</span></div>
+ </div>
+</section>
+</main>
+<footer>Made across the distance, with all my love. ♡</footer>
+<script>
+function openLetter(){document.getElementById('letter').classList.add('show');document.getElementById('openBtn').style.display='none';document.getElementById('envelope').style.opacity='.45'}
+document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openLetter()});
+function reveal(){document.getElementById('secret').classList.add('show')}
+
+const audio=document.getElementById('song'),btn=document.getElementById('musicBtn');
+btn.addEventListener('click',async()=>{
+  if(audio.paused){
+    try{await audio.play();btn.textContent='♫ Pause'}
+    catch(e){btn.textContent='Tap to play'}
+  }else{
+    audio.pause();btn.textContent='♫ Play our song'
+  }
+});
+for(let i=0;i<18;i++){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.textContent=['✿','♡','·'][i%3];
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(12+Math.random()*16)+'s';
+  p.style.animationDelay=(-Math.random()*20)+'s';
+  p.style.fontSize=(12+Math.random()*17)+'px';
+  document.getElementById('petals').appendChild(p)
+}
+</script>
+</body>
+</html>
